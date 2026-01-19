@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ToDoController;
+use App\Http\Middleware\AuthMidd;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -34,7 +35,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Show dashboard with todos
 Route::get('/dashboard', [AuthController::class, 'dashboard'])
-    ->name('dashboard');
+    ->name('dashboard')->middleware(AuthMidd::class);
 
 
 /*

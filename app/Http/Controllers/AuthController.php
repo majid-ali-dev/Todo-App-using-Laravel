@@ -54,16 +54,17 @@ class AuthController extends Controller
     // dashboard
     public function dashboard()
     {
-        if (!Auth::check()) {
-            return redirect()->route('login');
-        }
+        // if (Auth::check()) {
 
-        // Only show logged-in todos
-        $todos = Todo::where('user_id', Auth::id())
-            ->latest()
-            ->get();
+            // Only show logged-in todos
+            $todos = Todo::where('user_id', Auth::id())
+                ->latest()
+                ->get();
 
-        return view('dashboard', compact('todos'));
+            return view('dashboard', compact('todos'));
+        // } else {
+        //     return redirect()->route('login');
+        // }
     }
 
     // logout
